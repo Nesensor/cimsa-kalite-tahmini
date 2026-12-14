@@ -1,0 +1,19 @@
+ürün,tip,özellik_seti,beyan,tahmin,fark
+"Eskişehir CEM I 42,5 R",gri,A_oksit,52.0,54.33,2.33
+"Eskişehir Rapid 42,5 R",gri,A_oksit,52.0,54.92,2.92
+"Eskişehir Classic Pro 52,5 N",gri,A_oksit,54.0,54.54,0.54
+"Afyon CEM I 42,5 R",gri,A_oksit,55.0,52.04,-2.96
+"Mersin CEM I 42,5 R",gri,A_oksit,50.0,51.65,1.65
+"Süper Beyaz CEM I 52,5 R",beyaz,A_oksit,60.0,65.36,5.36
+"Eskişehir CEM I 42,5 R",gri,B_faz,52.0,54.1,2.1
+"Eskişehir Rapid 42,5 R",gri,B_faz,52.0,54.74,2.74
+"Eskişehir Classic Pro 52,5 N",gri,B_faz,54.0,54.78,0.78
+"Afyon CEM I 42,5 R",gri,B_faz,55.0,52.09,-2.91
+"Mersin CEM I 42,5 R",gri,B_faz,50.0,51.88,1.88
+"Süper Beyaz CEM I 52,5 R",beyaz,B_faz,60.0,65.18,5.18
+"Eskişehir CEM I 42,5 R",gri,C_faz_2gun,52.0,53.55,1.55
+"Eskişehir Rapid 42,5 R",gri,C_faz_2gun,52.0,53.52,1.52
+"Eskişehir Classic Pro 52,5 N",gri,C_faz_2gun,54.0,56.27,2.27
+"Afyon CEM I 42,5 R",gri,C_faz_2gun,55.0,53.74,-1.26
+"Mersin CEM I 42,5 R",gri,C_faz_2gun,50.0,53.22,3.22
+"Süper Beyaz CEM I 52,5 R",beyaz,C_faz_2gun,60.0,66.0,6.0

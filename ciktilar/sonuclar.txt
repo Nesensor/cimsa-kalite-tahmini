@@ -1,0 +1,202 @@
+
+==============================================================================
+1) VERİ
+==============================================================================
+Modellemede kullanılan CEM I numunesi: 278 (20 üretici)
+28 g dayanım: ortalama 55.4, std 5.8, aralık 35.5–74.5 MPa
+Serbest CaO eksik olup medyanla doldurulan numune: 5
+Referans: her zaman ortalamayı tahmin eden 'model' MAE = 4.49 MPa
+
+==============================================================================
+2) MODEL DOĞRULAMA (5 katlı çapraz doğrulama)
+==============================================================================
+özellik_seti             model     doğrulama  MAE (MPa)  RMSE (MPa)   R²  ±%10 içinde (%)
+     A_oksit  Ridge (doğrusal)      rastgele       2.85        3.84 0.57            86.33
+     A_oksit  Ridge (doğrusal) üretici bazlı       3.10        4.20 0.48            83.45
+     A_oksit     Random Forest      rastgele       3.05        4.09 0.51            83.81
+     A_oksit     Random Forest üretici bazlı       3.24        4.17 0.49            81.65
+     A_oksit Gradient Boosting      rastgele       2.87        3.85 0.56            86.69
+     A_oksit Gradient Boosting üretici bazlı       3.23        4.24 0.47            85.25
+       B_faz  Ridge (doğrusal)      rastgele       2.83        3.80 0.57            86.69
+       B_faz  Ridge (doğrusal) üretici bazlı       3.09        4.16 0.49            83.45
+       B_faz     Random Forest      rastgele       3.10        4.11 0.50            84.53
+       B_faz     Random Forest üretici bazlı       3.29        4.27 0.46            82.37
+       B_faz Gradient Boosting      rastgele       2.89        3.88 0.56            86.33
+       B_faz Gradient Boosting üretici bazlı       3.28        4.35 0.44            84.53
+  C_faz_2gun  Ridge (doğrusal)      rastgele       2.43        3.33 0.67            89.57
+  C_faz_2gun  Ridge (doğrusal) üretici bazlı       2.80        3.76 0.58            87.41
+  C_faz_2gun     Random Forest      rastgele       2.80        3.72 0.59            87.41
+  C_faz_2gun     Random Forest üretici bazlı       3.10        4.07 0.51            82.73
+  C_faz_2gun Gradient Boosting      rastgele       2.70        3.63 0.61            89.93
+  C_faz_2gun Gradient Boosting üretici bazlı       3.22        4.31 0.45            82.73
+
+Üretici bazlı doğrulamada her set için en iyi model:
+  A_oksit      -> Ridge (doğrusal)
+  B_faz        -> Ridge (doğrusal)
+  C_faz_2gun   -> Ridge (doğrusal)
+
+==============================================================================
+2b) DOĞRULAMANIN KARARLILIĞI (üretici bazlı)
+==============================================================================
+Bölüm 2'deki üretici bazlı sonuç, 20 üreticinin tek bir 5'li bölmesine dayanır.
+Burada aynı ölçüt bölme şansından arındırılıyor:
+  LOPO      : her üretici sırayla dışarıda bırakılır (20 kat)
+  tekrarlı  : üreticiler 10 kez farklı rastgele 5 gruba ayrılır; modeller her tekrarda aynı bölmeyle sınanır
+özellik_seti             model  LOPO MAE  tekrarlı MAE ort.  tekrarlı MAE std  tekrarlı MAE min  tekrarlı MAE max kazandığı tekrar
+     A_oksit  Ridge (doğrusal)      3.00               3.03              0.12              2.89              3.26            10/10
+     A_oksit     Random Forest      3.25               3.34              0.07              3.21              3.42             0/10
+     A_oksit Gradient Boosting      3.12               3.21              0.10              3.06              3.35             0/10
+       B_faz  Ridge (doğrusal)      2.97               3.00              0.11              2.88              3.20            10/10
+       B_faz     Random Forest      3.30               3.38              0.10              3.24              3.54             0/10
+       B_faz Gradient Boosting      3.15               3.24              0.10              3.10              3.40             0/10
+  C_faz_2gun  Ridge (doğrusal)      2.64               2.61              0.07              2.50              2.76            10/10
+  C_faz_2gun     Random Forest      3.08               3.12              0.08              2.97              3.29             0/10
+  C_faz_2gun Gradient Boosting      3.00               3.08              0.06              2.96              3.17             0/10
+
+==============================================================================
+3) DEĞİŞKENLERİN ETKİSİ (faz seti, tüm veriyle eğitim)
+==============================================================================
+Ridge katsayıları (1 std. sapma artış başına MPa):
+blaine    3.54
+K2O      -2.31
+kalker   -1.27
+C4AF     -1.22
+C3S       0.73
+MgO      -0.61
+SO3       0.55
+C3A       0.55
+C2S       0.44
+Na2O     -0.14
+
+==============================================================================
+4) ÇİMSA SENARYOLARI
+==============================================================================
+
+--- Eskişehir CEM I 42,5 R  (Çimsa Eskişehir TDS, rev. 22.03.2022/01 (serbest CaO: aynı fabrikanın Rapid ve Classic Pro TDS'leri)) ---
+Hesaplanan orta nokta değerleri: LSF=0.91, SM=2.52, AM=1.38, C3S=46.23, C2S=21.03, C3A=6.43, C4AF=9.89, kalker=4.80
+Veri aralığı dışında kalan değişkenler: yok
+Mahalanobis d² (faz seti) = 14.7 (eşik 20.5) -> ALAN İÇİ; daha uzak eğitim numunesi oranı: %15
+  A_oksit      Ridge (doğrusal)   orta nokta  54.3 MPa | %90 aralık 47.6–61.7 | beyan 51–53 | fark +2.3
+  B_faz        Ridge (doğrusal)   orta nokta  54.1 MPa | %90 aralık 47.2–61.3 | beyan 51–53 | fark +2.1
+  C_faz_2gun   Ridge (doğrusal)   orta nokta  53.6 MPa | %90 aralık 47.1–59.7 | beyan 51–53 | fark +1.6
+
+--- Eskişehir Rapid 42,5 R  (Çimsa Rapid 42,5 TDS, Eskişehir, rev. 26.06.2025/001) ---
+Hesaplanan orta nokta değerleri: LSF=0.89, SM=2.50, AM=1.29, C3S=42.59, C2S=25.21, C3A=6.00, C4AF=10.65, kalker=4.82
+Veri aralığı dışında kalan değişkenler: yok
+Mahalanobis d² (faz seti) = 15.6 (eşik 20.5) -> ALAN İÇİ; daha uzak eğitim numunesi oranı: %13
+  A_oksit      Ridge (doğrusal)   orta nokta  54.9 MPa | %90 aralık 48.7–62.1 | beyan 52–52 | fark +2.9
+  B_faz        Ridge (doğrusal)   orta nokta  54.7 MPa | %90 aralık 48.4–61.9 | beyan 52–52 | fark +2.7
+  C_faz_2gun   Ridge (doğrusal)   orta nokta  53.5 MPa | %90 aralık 47.4–59.9 | beyan 52–52 | fark +1.5
+
+--- Eskişehir Classic Pro 52,5 N  (Çimsa Classic Pro 52,5 TDS, Eskişehir, rev. 26.06.2025/001) ---
+Hesaplanan orta nokta değerleri: LSF=0.93, SM=2.35, AM=1.31, C3S=52.84, C2S=16.04, C3A=6.36, C4AF=10.95, kalker=4.55
+Veri aralığı dışında kalan değişkenler: yok
+Mahalanobis d² (faz seti) = 12.8 (eşik 20.5) -> ALAN İÇİ; daha uzak eğitim numunesi oranı: %23
+  A_oksit      Ridge (doğrusal)   orta nokta  54.5 MPa | %90 aralık 48.3–61.7 | beyan 54–54 | fark +0.5
+  B_faz        Ridge (doğrusal)   orta nokta  54.8 MPa | %90 aralık 48.5–61.9 | beyan 54–54 | fark +0.8
+  C_faz_2gun   Ridge (doğrusal)   orta nokta  56.3 MPa | %90 aralık 50.2–62.7 | beyan 54–54 | fark +2.3
+
+--- Afyon CEM I 42,5 R  (Çimsa Afyon TDS, rev. 22.03.22/01) ---
+Hesaplanan orta nokta değerleri: LSF=0.95, SM=2.35, AM=1.49, C3S=55.05, C2S=12.94, C3A=7.35, C4AF=9.89, kalker=3.95
+Veri aralığı dışında kalan değişkenler: yok
+Mahalanobis d² (faz seti) = 7.0 (eşik 20.5) -> ALAN İÇİ; daha uzak eğitim numunesi oranı: %58
+  A_oksit      Ridge (doğrusal)   orta nokta  52.0 MPa | %90 aralık 45.3–59.4 | beyan 53–57 | fark -3.0
+  B_faz        Ridge (doğrusal)   orta nokta  52.1 MPa | %90 aralık 45.1–59.3 | beyan 53–57 | fark -2.9
+  C_faz_2gun   Ridge (doğrusal)   orta nokta  53.7 MPa | %90 aralık 47.2–59.9 | beyan 53–57 | fark -1.3
+
+--- Mersin CEM I 42,5 R  (Çimsa Mersin TDS, rev. 22.03.2022/01) ---
+Hesaplanan orta nokta değerleri: LSF=0.95, SM=2.60, AM=1.50, C3S=56.17, C2S=13.53, C3A=6.85, C4AF=9.13, kalker=2.46
+Veri aralığı dışında kalan değişkenler: yok
+Mahalanobis d² (faz seti) = 10.1 (eşik 20.5) -> ALAN İÇİ; daha uzak eğitim numunesi oranı: %36
+  A_oksit      Ridge (doğrusal)   orta nokta  51.7 MPa | %90 aralık 44.7–59.2 | beyan 48–52 | fark +1.7
+  B_faz        Ridge (doğrusal)   orta nokta  51.9 MPa | %90 aralık 44.8–59.2 | beyan 48–52 | fark +1.9
+  C_faz_2gun   Ridge (doğrusal)   orta nokta  53.2 MPa | %90 aralık 46.7–59.6 | beyan 48–52 | fark +3.2
+
+--- Süper Beyaz CEM I 52,5 R  (Çimsa Super White TDS, rev. 01.08.2018/001) ---
+Hesaplanan orta nokta değerleri: LSF=0.92, SM=5.01, AM=15.58, C3S=52.49, C2S=22.33, C3A=10.29, C4AF=0.79, kalker=3.56
+Veri aralığı dışında kalan değişkenler: SM
+Mahalanobis d² (faz seti) = 20.7 (eşik 20.5) -> ALAN DIŞI; daha uzak eğitim numunesi oranı: %5
+  A_oksit      Ridge (doğrusal)   orta nokta  65.4 MPa | %90 aralık 59.1–72.5 | beyan 60–60 | fark +5.4
+  B_faz        Ridge (doğrusal)   orta nokta  65.2 MPa | %90 aralık 58.9–72.4 | beyan 60–60 | fark +5.2
+  C_faz_2gun   Ridge (doğrusal)   orta nokta  66.0 MPa | %90 aralık 59.9–72.4 | beyan 60–60 | fark +6.0
+
+==============================================================================
+5) DUYARLILIK ANALİZİ (Eskişehir orta noktası etrafında)
+==============================================================================
+  C3S    :    33.01 ->    59.33 arasında Ridge tahmini 52.9 -> 55.3 MPa (+2.4)
+  C3A    :     1.25 ->    11.44 arasında Ridge tahmini 53.2 -> 55.0 MPa (+1.8)
+  blaine :  2858.50 ->  5475.75 arasında Ridge tahmini 50.4 -> 61.3 MPa (+11.0)
+  SO3    :     2.40 ->     3.80 arasında Ridge tahmini 52.5 -> 54.5 MPa (+2.0)
+  K2O    :     0.47 ->     1.49 arasında Ridge tahmini 55.1 -> 47.7 MPa (-7.3)
+  kalker :     0.00 ->     4.04 arasında Ridge tahmini 57.9 -> 54.7 MPa (-3.2)
+
+==============================================================================
+6) ÇİMSA ÜRÜNLERİNDE DIŞ DOĞRULAMA (Ridge, orta nokta)
+==============================================================================
+özellik_seti                  beyan  A_oksit  B_faz  C_faz_2gun
+ürün                                                           
+Eskişehir CEM I 42,5 R         52.0     54.3   54.1        53.6
+Eskişehir Rapid 42,5 R         52.0     54.9   54.7        53.5
+Eskişehir Classic Pro 52,5 N   54.0     54.5   54.8        56.3
+Afyon CEM I 42,5 R             55.0     52.0   52.1        53.7
+Mersin CEM I 42,5 R            50.0     51.7   51.9        53.2
+Süper Beyaz CEM I 52,5 R       60.0     65.4   65.2        66.0
+
+Gri CEM I ürünleri (n=5) özeti:
+özellik_seti  n  MAE  ortalama sapma  Spearman sıra korelasyonu
+     A_oksit  5 2.08            0.90                       0.21
+       B_faz  5 2.08            0.92                       0.36
+  C_faz_2gun  5 1.97            1.46                       0.87
+
+==============================================================================
+7) KALKER DÜZELTMESİ – KALKERLİ ÇİMENTOLARDA DIŞ TEST
+==============================================================================
+Model yalnızca CEM I ile eğitildi; CEM II/A-LL ve B-LL numunelerinde denendi.
+Doğru düzeltme sistematik sapmayı sıfıra yaklaştırmalı.
+                     durum  n  MAE  ortalama sapma
+düzeltmesiz (LOI değişken) 13 3.33            1.82
+                   b = 0.5 13 3.03            0.85
+                   b = 0.8 13 3.13            0.09
+                  b = 1.16 13 3.64           -1.11
+
+==============================================================================
+8) ÖLÇÜLMÜŞ ESKİŞEHİR NUMUNELERİYLE DOĞRULAMA
+==============================================================================
+Kaynak: eskisehir_olculmus_cimentolar.csv (tezler ve makaleler). Bu numuneler eğitimde kullanılmadı.
+Güven: yuksek = Çimsa lab/raporu, orta = bir değeri şüpheli, dusuk = kontrol amaçlı.
+                     numune  güven özellik_seti  tahmin  p05  p95  ölçülen  ölçülen_alt  fark aralıkta
+ 2008 Karakurt (lab öğütme)   orta      A_oksit    50.3 43.4 57.3     45.2         56.1   5.1     True
+2012 Aydeniz (Çimsa raporu) yuksek      A_oksit    51.7 44.8 58.7      NaN          NaN   NaN     None
+  2002 Çalışkan (EN öncesi)  dusuk      A_oksit    51.7 44.8 58.7      NaN          NaN   NaN     None
+        ~2023 Tanık & Koçak yuksek      A_oksit    55.8 48.9 62.9      NaN          NaN   NaN     None
+  ~2024 Pınarcı (Çimsa lab)   orta      A_oksit    60.3 53.4 67.4     55.2          NaN   5.1     True
+ 2008 Karakurt (lab öğütme)   orta        B_faz    50.4 43.6 57.4     45.2         56.1   5.1     True
+2012 Aydeniz (Çimsa raporu) yuksek        B_faz    51.5 44.7 58.5      NaN          NaN   NaN     None
+  2002 Çalışkan (EN öncesi)  dusuk        B_faz    51.9 45.1 58.9      NaN          NaN   NaN     None
+        ~2023 Tanık & Koçak yuksek        B_faz    55.7 49.0 62.7      NaN          NaN   NaN     None
+  ~2024 Pınarcı (Çimsa lab)   orta        B_faz    60.0 53.2 67.0     55.2          NaN   4.8     True
+ 2008 Karakurt (lab öğütme)   orta   C_faz_2gun    48.4 41.8 54.6     45.2         56.1   3.2     True
+2012 Aydeniz (Çimsa raporu) yuksek   C_faz_2gun    52.7 46.0 58.9      NaN          NaN   NaN     None
+  ~2024 Pınarcı (Çimsa lab)   orta   C_faz_2gun    59.8 53.2 66.0     55.2          NaN   4.6     True
+
+Not: Karakurt 2008'de aynı CEM I için iki 28 g değeri var (45,25 ve 56,09 MPa); model (≈48–50) ikisinin arasında kalıyor.
+28 g ölçümü olan iki numunenin ikisi de %90 tahmin aralığının içinde. n = 2 ile sistematik sapma iddia edilemez.
+
+==============================================================================
+9) KALKER TABAN DEĞERİ (b) DUYARLILIĞI VE BİLİNEN BİLEŞİMLER
+==============================================================================
+b = 0,8: Zenodo CEM II/A-LL testinden (ana değer)
+b = 1,09: Çimsa 2012 raporundaki toplam katkıdan (%4,8) kalibre
+
+28 g tahminindeki en büyük fark: 0.40 MPa → b seçimi sonucu pratikte değiştirmiyor.
+
+Formülün tahmini kalker oranı ve bilinen bileşim (EPD / Çimsa raporu, ±0,5 puan tolerans):
+                      numune/ürün bilinen (%)                                 kaynak  formül b=0.8 tutuyor b=0.8  formül b=1.09 tutuyor b=1.09
+Eskişehir CEM I 42,5 R (TDS orta)         3–5                 EPD-IES-0033196 (2025)           4.8             ✓            4.1              ✓
+       Eskişehir Rapid 42,5 (TDS)         3–5                 EPD-IES-0033196 (2025)           4.8             ✓            4.1              ✓
+ Eskişehir Classic Pro 52,5 (TDS)         3–5                 EPD-IES-0033195 (2025)           4.5             ✓            3.8              ✓
+                Süper Beyaz (TDS)         4–5                 EPD-IES-0026101 (2024)           3.6             ✓            2.8              ✗
+   Mersin CEM I 42,5 R (TDS orta)         6–7                 EPD-IES-0033194 (2025)           2.5             ✗            1.7              ✗
+   Aydeniz 2012 sevkiyat numunesi         4.8 Çimsa lab raporu 2012-2 (toplam katkı)           5.6             ✗            4.8              ✓
+
+Mersin'de formül EPD'deki %6–7'nin çok altında kalıyor: düzeltme fabrikaya özgü; Mersin için güvenilmez.

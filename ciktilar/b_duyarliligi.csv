@@ -1,0 +1,21 @@
+numune/ürün,özellik_seti,b=0.8,b=1.09,fark
+"Eskişehir CEM I 42,5 R",B_faz,54.1,53.99,-0.11
+"Eskişehir Rapid 42,5 R",B_faz,54.74,54.68,-0.06
+"Eskişehir Classic Pro 52,5 N",B_faz,54.78,54.67,-0.11
+"Afyon CEM I 42,5 R",B_faz,52.09,51.96,-0.13
+"Mersin CEM I 42,5 R",B_faz,51.88,51.91,0.03
+"Süper Beyaz CEM I 52,5 R",B_faz,65.18,65.17,-0.01
+2008 Karakurt (lab öğütme),B_faz,50.35,49.95,-0.4
+2012 Aydeniz (Çimsa raporu),B_faz,51.49,51.18,-0.31
+2002 Çalışkan (EN öncesi),B_faz,51.88,51.93,0.05
+~2023 Tanık & Koçak,B_faz,55.72,55.88,0.16
+~2024 Pınarcı (Çimsa lab),B_faz,59.98,60.32,0.34
+"Eskişehir CEM I 42,5 R",C_faz_2gun,53.55,53.52,-0.03
+"Eskişehir Rapid 42,5 R",C_faz_2gun,53.52,53.53,0.01
+"Eskişehir Classic Pro 52,5 N",C_faz_2gun,56.27,56.26,-0.01
+"Afyon CEM I 42,5 R",C_faz_2gun,53.74,53.69,-0.05
+"Mersin CEM I 42,5 R",C_faz_2gun,53.22,53.23,0.01
+"Süper Beyaz CEM I 52,5 R",C_faz_2gun,66.0,66.0,-0.0
+2008 Karakurt (lab öğütme),C_faz_2gun,48.41,48.23,-0.18
+2012 Aydeniz (Çimsa raporu),C_faz_2gun,52.67,52.56,-0.11
+~2024 Pınarcı (Çimsa lab),C_faz_2gun,59.81,59.95,0.13

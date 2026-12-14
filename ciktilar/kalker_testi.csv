@@ -1,0 +1,5 @@
+durum,n,MAE,ortalama sapma
+düzeltmesiz (LOI değişken),13,3.33,1.82
+b = 0.5,13,3.03,0.85
+b = 0.8,13,3.13,0.09
+b = 1.16,13,3.64,-1.11

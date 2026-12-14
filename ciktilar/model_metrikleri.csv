@@ -1,0 +1,19 @@
+özellik_seti,model,doğrulama,MAE (MPa),RMSE (MPa),R²,±%10 içinde (%)
+A_oksit,Ridge (doğrusal),rastgele,2.854,3.844,0.566,86.331
+A_oksit,Ridge (doğrusal),üretici bazlı,3.1,4.199,0.482,83.453
+A_oksit,Random Forest,rastgele,3.053,4.089,0.509,83.813
+A_oksit,Random Forest,üretici bazlı,3.236,4.17,0.489,81.655
+A_oksit,Gradient Boosting,rastgele,2.874,3.849,0.565,86.691
+A_oksit,Gradient Boosting,üretici bazlı,3.228,4.241,0.471,85.252
+B_faz,Ridge (doğrusal),rastgele,2.833,3.804,0.575,86.691
+B_faz,Ridge (doğrusal),üretici bazlı,3.087,4.161,0.491,83.453
+B_faz,Random Forest,rastgele,3.1,4.111,0.503,84.532
+B_faz,Random Forest,üretici bazlı,3.292,4.273,0.463,82.374
+B_faz,Gradient Boosting,rastgele,2.893,3.879,0.558,86.331
+B_faz,Gradient Boosting,üretici bazlı,3.275,4.352,0.443,84.532
+C_faz_2gun,Ridge (doğrusal),rastgele,2.433,3.333,0.673,89.568
+C_faz_2gun,Ridge (doğrusal),üretici bazlı,2.8,3.765,0.583,87.41
+C_faz_2gun,Random Forest,rastgele,2.805,3.717,0.594,87.41
+C_faz_2gun,Random Forest,üretici bazlı,3.1,4.072,0.513,82.734
+C_faz_2gun,Gradient Boosting,rastgele,2.703,3.634,0.612,89.928
+C_faz_2gun,Gradient Boosting,üretici bazlı,3.223,4.308,0.455,82.734

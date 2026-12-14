@@ -1,0 +1,19 @@
+senaryo,özellik_seti,model,orta_nokta_tahmin,medyan,p05,p95,beyan,beyan_ortası_fark,"P(≥42,5 MPa) %"
+"Eskişehir CEM I 42,5 R",A_oksit,Ridge (doğrusal),54.33,54.69,47.59,61.65,51–53,2.33,99.52
+"Eskişehir CEM I 42,5 R",B_faz,Ridge (doğrusal),54.1,54.32,47.19,61.28,51–53,2.1,99.44
+"Eskişehir CEM I 42,5 R",C_faz_2gun,Ridge (doğrusal),53.55,53.87,47.08,59.74,51–53,1.55,99.6
+"Eskişehir Rapid 42,5 R",A_oksit,Ridge (doğrusal),54.92,55.36,48.67,62.06,52–52,2.92,99.7
+"Eskişehir Rapid 42,5 R",B_faz,Ridge (doğrusal),54.74,55.03,48.45,61.91,52–52,2.74,99.7
+"Eskişehir Rapid 42,5 R",C_faz_2gun,Ridge (doğrusal),53.52,53.69,47.45,59.9,52–52,1.52,99.7
+"Eskişehir Classic Pro 52,5 N",A_oksit,Ridge (doğrusal),54.54,54.98,48.3,61.68,54–54,0.54,99.7
+"Eskişehir Classic Pro 52,5 N",B_faz,Ridge (doğrusal),54.78,55.06,48.48,61.95,54–54,0.78,99.7
+"Eskişehir Classic Pro 52,5 N",C_faz_2gun,Ridge (doğrusal),56.27,56.45,50.2,62.66,54–54,2.27,99.7
+"Afyon CEM I 42,5 R",A_oksit,Ridge (doğrusal),52.04,52.4,45.26,59.38,53–57,-2.96,98.16
+"Afyon CEM I 42,5 R",B_faz,Ridge (doğrusal),52.09,52.29,45.12,59.31,53–57,-2.91,98.12
+"Afyon CEM I 42,5 R",C_faz_2gun,Ridge (doğrusal),53.74,54.04,47.18,59.9,53–57,-1.26,99.6
+"Mersin CEM I 42,5 R",A_oksit,Ridge (doğrusal),51.65,51.97,44.67,59.17,48–52,1.65,97.74
+"Mersin CEM I 42,5 R",B_faz,Ridge (doğrusal),51.88,52.08,44.75,59.24,48–52,1.88,97.9
+"Mersin CEM I 42,5 R",C_faz_2gun,Ridge (doğrusal),53.22,53.51,46.73,59.64,48–52,3.22,99.34
+"Süper Beyaz CEM I 52,5 R",A_oksit,Ridge (doğrusal),65.36,65.8,59.11,72.5,60–60,5.36,100.0
+"Süper Beyaz CEM I 52,5 R",B_faz,Ridge (doğrusal),65.18,65.47,58.88,72.35,60–60,5.18,100.0
+"Süper Beyaz CEM I 52,5 R",C_faz_2gun,Ridge (doğrusal),66.0,66.17,59.93,72.38,60–60,6.0,100.0

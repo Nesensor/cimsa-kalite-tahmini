@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyc
+
+# Sanal ortam
+.venv
+.venv/
+venv/
+
+# PyCharm kişisel dosyaları
+.idea/workspace.xml
+.idea/shelf/
+.idea
+
+# Claude settings
+.claude

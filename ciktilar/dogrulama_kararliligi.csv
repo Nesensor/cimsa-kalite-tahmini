@@ -1,0 +1,10 @@
+özellik_seti,model,LOPO MAE,tekrarlı MAE ort.,tekrarlı MAE std,tekrarlı MAE min,tekrarlı MAE max,kazandığı tekrar
+A_oksit,Ridge (doğrusal),2.999,3.034,0.121,2.889,3.261,10/10
+A_oksit,Random Forest,3.246,3.336,0.071,3.214,3.423,0/10
+A_oksit,Gradient Boosting,3.115,3.21,0.104,3.058,3.351,0/10
+B_faz,Ridge (doğrusal),2.974,2.997,0.105,2.883,3.201,10/10
+B_faz,Random Forest,3.297,3.382,0.096,3.237,3.541,0/10
+B_faz,Gradient Boosting,3.153,3.239,0.096,3.098,3.402,0/10
+C_faz_2gun,Ridge (doğrusal),2.636,2.613,0.072,2.505,2.758,10/10
+C_faz_2gun,Random Forest,3.082,3.116,0.079,2.969,3.286,0/10
+C_faz_2gun,Gradient Boosting,2.999,3.078,0.06,2.958,3.167,0/10

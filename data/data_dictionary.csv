@@ -1,0 +1,51 @@
+variable_name,reader_facing_name,definition,unit,storage_scale,data_type,feature_group,measured_or_derived,applicable_cement_subset
+company,Anonymized producer,Arbitrary producer label assigned before analysis.,none,categorical label,string,Identifier,anonymized source field,all samples
+cement_type,Cement type,Declared cement type or family.,none,categorical label,string,Classification,measured/source metadata,all samples
+strength_class,Declared strength class,Declared 28-day strength class.,MPa,numeric class label,float/category,Classification,measured/source metadata,samples with a declared class
+delivery_date,Delivery or test date,Date associated with the sample delivery or laboratory record.,date,ISO-like source date,date/string,Metadata,measured/source metadata,all samples
+density,Cement density,Measured cement density.,g/cm^3,as reported,float,Physical,measured,all samples
+blaine,Blaine specific surface area,Air-permeability specific surface area.,cm^2/g,as reported,float,Physical,measured,all samples
+setting_time_start,Initial setting time,Measured initial setting time.,h,as reported,float,Performance,measured,all samples
+setting_time_end,Final setting time,Measured final setting time.,h,as reported,float,Performance,measured,all samples
+water_demand,Standard-consistency water demand,Water mass required for standard consistency relative to cement mass.,unit fraction,0-1 fraction,float,Performance,measured,all samples
+volume_stability,Le Chatelier soundness,Measured expansion in the Le Chatelier soundness test.,mm,as reported,float,Performance,measured,all samples
+compressive_2d,2-day compressive strength,Compressive strength after 2 days of reference curing.,MPa,as reported,float,Strength,measured,all samples
+compressive_7d,7-day compressive strength,Compressive strength after 7 days of reference curing.,MPa,as reported,float,Strength,measured,all samples
+compressive_28d,28-day compressive strength,Compressive strength after 28 days of reference curing.,MPa,as reported,float,Strength,measured,all samples
+tensile_2d,2-day flexural strength,Flexural strength after 2 days of reference curing.,MPa,as reported,float,Strength,measured,all samples
+tensile_7d,7-day flexural strength,Flexural strength after 7 days of reference curing.,MPa,as reported,float,Strength,measured,all samples
+tensile_28d,28-day flexural strength,Flexural strength after 28 days of reference curing.,MPa,as reported,float,Strength,measured,all samples
+drying_loss,Drying loss,Mass loss measured by the source drying-loss procedure.,wt%,0-1 mass fraction,float,Chemistry,measured,all samples
+LOI,Loss on ignition,Mass loss on ignition.,wt%,0-1 mass fraction,float,Chemistry,measured,all samples
+LSF,Lime saturation factor,Ratio describing lime saturation of the clinker chemistry.,none,dimensionless ratio,float,Clinker modulus,derived,primarily CEM I
+silica_module,Silica modulus,Ratio of silica to alumina plus ferric oxide.,none,dimensionless ratio,float,Clinker modulus,derived,primarily CEM I
+alumina_module,Alumina modulus,Ratio of alumina to ferric oxide.,none,dimensionless ratio,float,Clinker modulus,derived,primarily CEM I
+sodium_equivalence,Equivalent alkali,Equivalent Na2O content calculated from Na2O and K2O.,wt%,0-1 mass fraction,float,Chemistry,derived,all samples with required oxides
+c3s,Calculated alite (C3S),Corrected Bogue estimate of tricalcium silicate (alite).,wt%,0-1 mass fraction,float,Bogue phase,derived,CEM I
+c2s,Calculated belite (C2S),Corrected Bogue estimate of dicalcium silicate (belite).,wt%,0-1 mass fraction,float,Bogue phase,derived,CEM I
+c3a,Calculated aluminate (C3A),Bogue estimate of tricalcium aluminate.,wt%,0-1 mass fraction,float,Bogue phase,derived,CEM I
+c4af,Calculated ferrite (C4AF),Bogue estimate of tetracalcium aluminoferrite.,wt%,0-1 mass fraction,float,Bogue phase,derived,CEM I
+chem_CaO,Calcium oxide,Measured total CaO content.,wt%,0-1 mass fraction,float,Oxide chemistry,measured,all samples
+chem_SiO2,Silicon dioxide,Measured SiO2 content.,wt%,0-1 mass fraction,float,Oxide chemistry,measured,all samples
+chem_Al2O3,Aluminium oxide,Measured Al2O3 content.,wt%,0-1 mass fraction,float,Oxide chemistry,measured,all samples
+chem_Fe2O3,Iron(III) oxide,Measured Fe2O3 content.,wt%,0-1 mass fraction,float,Oxide chemistry,measured,all samples
+chem_SO3,Sulfur trioxide,Measured SO3 content.,wt%,0-1 mass fraction,float,Oxide chemistry,measured,all samples
+chem_K2O,Potassium oxide,Measured total K2O content.,wt%,0-1 mass fraction,float,Oxide chemistry,measured,all samples
+chem_Na2O,Sodium oxide,Measured total Na2O content.,wt%,0-1 mass fraction,float,Oxide chemistry,measured,all samples
+chem_K2O_ws,Water-soluble potassium oxide,Water-soluble K2O content retained from the source field.,wt%,0-1 mass fraction,float,Oxide chemistry,measured,samples with the source test
+chem_Na2O_ws,Water-soluble sodium oxide,Water-soluble Na2O content retained from the source field.,wt%,0-1 mass fraction,float,Oxide chemistry,measured,samples with the source test
+chem_TiO2,Titanium dioxide,Measured TiO2 content.,wt%,0-1 mass fraction,float,Oxide chemistry,measured,all samples
+chem_MnO,Manganese oxide,Measured MnO content.,wt%,0-1 mass fraction,float,Oxide chemistry,measured,all samples
+chem_MgO,Magnesium oxide,Measured MgO content.,wt%,0-1 mass fraction,float,Oxide chemistry,measured,all samples
+chem_Cl,Chloride,Measured chloride content.,wt%,0-1 mass fraction,float,Oxide chemistry,measured,all samples
+chem_CaO_free,Free calcium oxide,Measured free CaO content.,wt%,0-1 mass fraction,float,Oxide chemistry,measured,primarily CEM I
+is_cem1,CEM I indicator,Indicator that the sample is classified as CEM I.,none,Boolean,boolean,Classification,derived from cement type,all samples
+setting_time_ratio,Setting-time ratio,Final setting time divided by initial setting time.,none,dimensionless ratio,float,Performance,derived,samples with both setting times
+NR,Early-strength designation,Normal or rapid early-strength designation.,none,categorical label,string/category,Classification,measured/source metadata,samples with a declared designation
+xm,Mean particle size,Weighted arithmetic mean grain size from the PSD record.,um,as reported,float,PSD,measured/reported descriptor,samples with PSD
+xmod,Modal particle size,Most frequent grain size (mode of the frequency function).,um,as reported,float,PSD,measured/reported descriptor,samples with PSD
+x50,Median particle size,Particle diameter at 50% passing.,um,as reported,float,PSD,measured/reported descriptor,samples with PSD
+x10,10th-percentile particle size,"Particle diameter at 10% passing, calculated from the Rosin-Rammler parameters.",um,derived physical scale,float,PSD,derived,samples with valid positive xloc and xfreq
+x90,90th-percentile particle size,"Particle diameter at 90% passing, calculated from the Rosin-Rammler parameters.",um,derived physical scale,float,PSD,derived,samples with valid positive xloc and xfreq
+xloc,Rosin-Rammler location,Rosin-Rammler location parameter d-prime.,um,as reported,float,PSD,measured/reported descriptor,samples with PSD
+xfreq,Rosin-Rammler uniformity,Rosin-Rammler dimensionless uniformity or slope exponent n.,none,dimensionless exponent,float,PSD,measured/reported descriptor,samples with PSD
